@@ -35,7 +35,7 @@ def run_full_analysis():
     print("PHASE 2.5: STATISTICAL ANALYSIS")
     print("─"*100)
     try:
-        from statistics import print_comprehensive_stats
+        from cf_statistics import print_comprehensive_stats
         stats_results = print_comprehensive_stats()
     except Exception as e:
         print(f"✗ Error in statistics: {e}")

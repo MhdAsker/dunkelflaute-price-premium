@@ -4,7 +4,10 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from statistics import load_all_cf_data, cf_distribution_stats
+try:
+    from .cf_statistics import load_all_cf_data, cf_distribution_stats
+except ImportError:
+    from cf_statistics import load_all_cf_data, cf_distribution_stats
 import os
 
 
@@ -43,7 +46,7 @@ def plot_cf_timeseries(df_cf: pd.DataFrame, events_df: pd.DataFrame = None):
     plt.tight_layout()
     os.makedirs("figures", exist_ok=True)
     plt.savefig("figures/cf_timeseries.png", dpi=300)
-    print("✓ Saved: figures/cf_timeseries.png")
+    print("[OK] Saved: figures/cf_timeseries.png")
     plt.close()
 
 
@@ -86,7 +89,7 @@ def plot_cf_distribution():
     plt.tight_layout()
     os.makedirs("figures", exist_ok=True)
     plt.savefig("figures/cf_distribution.png", dpi=300)
-    print("✓ Saved: figures/cf_distribution.png")
+    print("[OK] Saved: figures/cf_distribution.png")
     plt.close()
 
 
@@ -108,7 +111,7 @@ def plot_seasonal_heatmap():
     plt.tight_layout()
     os.makedirs("figures", exist_ok=True)
     plt.savefig("figures/cf_seasonal_heatmap.png", dpi=300)
-    print("✓ Saved: figures/cf_seasonal_heatmap.png")
+    print("[OK] Saved: figures/cf_seasonal_heatmap.png")
     plt.close()
 
 
@@ -152,7 +155,7 @@ def plot_event_statistics(events_df: pd.DataFrame):
     plt.tight_layout()
     os.makedirs("figures", exist_ok=True)
     plt.savefig("figures/event_statistics.png", dpi=300)
-    print("✓ Saved: figures/event_statistics.png")
+    print("[OK] Saved: figures/event_statistics.png")
     plt.close()
 
 
@@ -195,7 +198,7 @@ def plot_wind_vs_solar():
     plt.tight_layout()
     os.makedirs("figures", exist_ok=True)
     plt.savefig("figures/wind_vs_solar.png", dpi=300)
-    print("✓ Saved: figures/wind_vs_solar.png")
+    print("[OK] Saved: figures/wind_vs_solar.png")
     plt.close()
 
 
@@ -221,7 +224,7 @@ def generate_all_visualizations(events_df: pd.DataFrame = None):
     else:
         print("  (Skipping event plots—no events data provided)")
 
-    print("\n✓ All visualizations saved to figures/")
+    print("\n[OK] All visualizations saved to figures/")
 
 
 if __name__ == "__main__":

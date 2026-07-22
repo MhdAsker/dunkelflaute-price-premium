@@ -16,6 +16,8 @@ def sensitivity_threshold_analysis(cf_thresholds: list = None, min_duration: int
     Returns:
         DataFrame with event counts and statistics per threshold
     """
+    from .dunkelflaute import load_generation_data, load_capacity_data, compute_capacity_factors, detect_dunkelflaute_events
+
     if cf_thresholds is None:
         cf_thresholds = np.arange(0.05, 0.31, 0.01)
 

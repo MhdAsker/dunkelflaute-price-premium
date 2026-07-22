@@ -17,7 +17,10 @@ def load_event_context(events_df: pd.DataFrame, hours_before: int = 48, hours_af
     Returns:
         Dictionary mapping event index to context data
     """
-    from dunkelflaute import load_generation_data, load_capacity_data, compute_capacity_factors
+    try:
+        from .dunkelflaute import load_generation_data, load_capacity_data, compute_capacity_factors
+    except ImportError:
+        from dunkelflaute import load_generation_data, load_capacity_data, compute_capacity_factors
 
     event_contexts = {}
 
